@@ -10,6 +10,6 @@ val cashiPayUiModule = module {
         SendPaymentViewModel(get(), get())
     }
     viewModel {
-        FetchTransactionHistoryViewModel(get())
+        FetchTransactionHistoryViewModel(get(), get())
     }
 }

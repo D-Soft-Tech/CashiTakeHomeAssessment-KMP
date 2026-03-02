@@ -1,7 +1,7 @@
 package com.adebayo.cashitakehomeassessment.domain.usecases
 
 import com.virtuclair.kointutorial.presentation.ui.cashiProject.domain.model.MakePaymentRequestModel
-import com.virtuclair.kointutorial.presentation.ui.cashiProject.domain.model.TransactionResponseModel
+import com.adebayo.cashitakehomeassessment.domain.model.TransactionResponseModel
 import com.virtuclair.kointutorial.presentation.ui.cashiProject.domain.repository.CashiPayRepository
 
 class MakePaymentUseCase(

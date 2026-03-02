@@ -1,7 +1,7 @@
 package com.adebayo.cashitakehomeassessment.presentation.events
 
 import com.adebayo.cashitakehomeassessment.domain.model.SupportedCurrency
-import com.virtuclair.kointutorial.presentation.ui.cashiProject.domain.model.TransactionResponseModel
+import com.adebayo.cashitakehomeassessment.domain.model.TransactionResponseModel
 
 sealed class SendPaymentScreenEvent {
     object OnMakePayment : SendPaymentScreenEvent()

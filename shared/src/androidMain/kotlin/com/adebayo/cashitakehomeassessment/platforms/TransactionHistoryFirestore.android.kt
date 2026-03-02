@@ -2,22 +2,30 @@ package com.adebayo.cashitakehomeassessment.platforms
 
 import com.adebayo.cashitakehomeassessment.data.dtos.TransactionResponseDTO
 import com.adebayo.cashitakehomeassessment.utils.ApiEndpoints
+import com.google.firebase.firestore.DocumentSnapshot
 import com.google.firebase.firestore.FirebaseFirestore
-import kotlinx.coroutines.channels.awaitClose
+import com.google.firebase.firestore.snapshots
 import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.callbackFlow
+import kotlinx.coroutines.flow.map
 
-actual fun fetchTransactionHistory(): Flow<List<TransactionResponseDTO>> = callbackFlow {
-    val listener = FirebaseFirestore.getInstance()
-        .collection(ApiEndpoints.FIRESTORE_PAYMENT_COLLECTION_PATH.url)
-        .addSnapshotListener { snapshot, error ->
-            if (error != null) {
-                close(error)
-            } else {
-                val list =
-                    snapshot?.toObjects(TransactionResponseDTO::class.java)?.toList() ?: emptyList()
-                trySend(list)
-            }
+actual fun fetchTransactionHistory(): Flow<List<TransactionResponseDTO>> =
+    FirebaseFirestore.getInstance()
+        .collection(ApiEndpoints.FIRESTORE_PAYMENT_COLLECTION_PATH.url).snapshots()
+        .map { snapshots ->
+            snapshots.documents.mapNotNull { it.toTransactionResponseDTO() }
         }
-    awaitClose { listener.remove() }
+
+private fun DocumentSnapshot.toTransactionResponseDTO(): TransactionResponseDTO? {
+    if (!exists()) return null
+    return TransactionResponseDTO(
+        recipientEmail = getString("recipientEmail") ?: "",
+        transactionAmount = getString("transactionAmount") ?: "",
+        currency = getString("currency") ?: "",
+        paymentStatus = getString("paymentStatus") ?: "",
+        requestTime = getString("requestTime") ?: "",
+        responseMessage = getString("responseMessage") ?: "",
+        transactionDateTime = getString("transactionDateTime") ?: "",
+        transactionReference = id,
+        narration = getString("narration")
+    )
 }

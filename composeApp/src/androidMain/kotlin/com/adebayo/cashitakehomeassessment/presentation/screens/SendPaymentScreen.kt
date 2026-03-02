@@ -9,13 +9,16 @@ import com.adebayo.cashitakehomeassessment.presentation.components.SendPaymentSc
 import com.adebayo.cashitakehomeassessment.presentation.events.SendPaymentScreenEvent
 import com.adebayo.cashitakehomeassessment.presentation.events.SendPaymentScreenNavigation
 import com.adebayo.cashitakehomeassessment.presentation.viewModels.SendPaymentViewModel
+import com.adebayo.cashitakehomeassessment.domain.model.TransactionResponseModel
 import kotlinx.coroutines.flow.collectLatest
 import org.koin.compose.viewmodel.koinViewModel
 
 @Composable
 fun SendPaymentScreen(
     modifier: Modifier = Modifier,
-    viewModel: SendPaymentViewModel = koinViewModel()
+    viewModel: SendPaymentViewModel = koinViewModel(),
+    onBack: () -> Unit,
+    onGoToTransactionDetailsScreen: (TransactionResponseModel) -> Unit
 ) {
     val state by viewModel.sendPaymentState.collectAsState()
 
@@ -23,11 +26,11 @@ fun SendPaymentScreen(
         viewModel.navigation.collectLatest {
             when (it) {
                 is SendPaymentScreenNavigation.ToTransactionDetails -> {
-                    // Navigate to Transaction Details screen
+                    onGoToTransactionDetailsScreen.invoke(it.transaction)
                 }
 
                 is SendPaymentScreenNavigation.ToTransactionHistory -> {
-                    // Navigate back to Transaction History Screen
+                    onBack.invoke()
                 }
             }
         }

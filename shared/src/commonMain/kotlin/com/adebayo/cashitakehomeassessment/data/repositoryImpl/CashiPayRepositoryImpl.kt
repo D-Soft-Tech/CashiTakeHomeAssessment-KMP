@@ -4,7 +4,7 @@ import com.adebayo.cashitakehomeassessment.data.remote.apiService.CashiPayBacken
 import com.adebayo.cashitakehomeassessment.utils.EntityMapper.toDTO
 import com.adebayo.cashitakehomeassessment.utils.EntityMapper.toModel
 import com.virtuclair.kointutorial.presentation.ui.cashiProject.domain.model.MakePaymentRequestModel
-import com.virtuclair.kointutorial.presentation.ui.cashiProject.domain.model.TransactionResponseModel
+import com.adebayo.cashitakehomeassessment.domain.model.TransactionResponseModel
 import com.virtuclair.kointutorial.presentation.ui.cashiProject.domain.repository.CashiPayRepository
 
 class CashiPayRepositoryImpl(

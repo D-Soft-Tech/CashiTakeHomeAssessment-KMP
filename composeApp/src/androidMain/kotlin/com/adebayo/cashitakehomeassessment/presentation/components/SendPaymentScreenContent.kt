@@ -14,14 +14,13 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.NavigateBefore
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.Notes
 import androidx.compose.material.icons.automirrored.filled.Send
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.Email
 import androidx.compose.material.icons.filled.Error
 import androidx.compose.material.icons.filled.MonetizationOn
-import androidx.compose.material.icons.filled.Notes
 import androidx.compose.material.icons.filled.Send
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
@@ -33,6 +32,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
+import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -41,14 +41,13 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.adebayo.cashitakehomeassessment.R
 import com.adebayo.cashitakehomeassessment.domain.model.SupportedCurrency
-import com.virtuclair.kointutorial.presentation.ui.cashiProject.domain.model.PaymentStatus
+import com.adebayo.cashitakehomeassessment.domain.model.PaymentStatus
 import com.adebayo.cashitakehomeassessment.presentation.events.SendPaymentScreenNavigation
 import com.adebayo.cashitakehomeassessment.presentation.states.SendPaymentUIState
 
@@ -70,13 +69,11 @@ fun SendPaymentScreenContent(
                 title = {
                     Text(
                         stringResource(R.string.cashi_pay),
-                        style = MaterialTheme.typography.titleLarge,
-                        fontWeight = FontWeight.Bold
                     )
                 },
                 navigationIcon = {
                     Icon(
-                        imageVector = Icons.AutoMirrored.Filled.NavigateBefore,
+                        imageVector = Icons.AutoMirrored.Filled.ArrowBack,
                         contentDescription = stringResource(R.string.go_back_to_transaction_history),
                         modifier = modifier
                             .size(50.dp)
@@ -84,7 +81,9 @@ fun SendPaymentScreenContent(
                                 onNavigation.invoke(SendPaymentScreenNavigation.ToTransactionHistory)
                             }
                     )
-                }
+                },
+
+                colors = TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.primaryContainer)
             )
         }
     ) { paddingValues ->

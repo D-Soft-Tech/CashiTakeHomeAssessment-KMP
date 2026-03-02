@@ -6,6 +6,7 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.tooling.preview.Preview
+import com.adebayo.cashitakehomeassessment.presentation.navGraph.TransactionNavGraph
 import com.google.firebase.ktx.Firebase
 import com.google.firebase.ktx.initialize
 
@@ -15,7 +16,7 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         Firebase.initialize(this)
         setContent {
-            App()
+            TransactionNavGraph()
         }
     }
 }

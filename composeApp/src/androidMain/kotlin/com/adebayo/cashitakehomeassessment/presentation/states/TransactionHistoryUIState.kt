@@ -1,6 +1,6 @@
 package com.adebayo.cashitakehomeassessment.presentation.states
 
-import com.virtuclair.kointutorial.presentation.ui.cashiProject.domain.model.TransactionResponseModel
+import com.adebayo.cashitakehomeassessment.domain.model.TransactionResponseModel
 
 data class TransactionHistoryUIState(
     val isLoading: Boolean = false,

@@ -7,7 +7,7 @@ import com.adebayo.cashitakehomeassessment.presentation.events.SendPaymentScreen
 import com.adebayo.cashitakehomeassessment.presentation.events.SendPaymentScreenNavigation
 import com.adebayo.cashitakehomeassessment.presentation.states.SendPaymentUIState
 import com.adebayo.cashitakehomeassessment.presentation.uiUtils.UiUtil.toMakePaymentModel
-import com.virtuclair.kointutorial.presentation.ui.cashiProject.domain.model.TransactionResponseModel
+import com.adebayo.cashitakehomeassessment.domain.model.TransactionResponseModel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow

@@ -1,6 +1,5 @@
-package com.virtuclair.kointutorial.presentation.ui.cashiProject.domain.model
+package com.adebayo.cashitakehomeassessment.domain.model
 
-import com.adebayo.cashitakehomeassessment.domain.model.SupportedCurrency
 import kotlinx.serialization.Serializable
 
 @Serializable

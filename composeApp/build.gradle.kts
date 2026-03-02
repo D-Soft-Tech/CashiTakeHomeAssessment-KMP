@@ -42,6 +42,7 @@ kotlin {
             implementation(compose.material3)
             implementation(compose.materialIconsExtended) // still required
             implementation(projects.shared)
+            implementation(libs.kotlinx.serialization)
         }
         commonTest.dependencies {
             implementation(libs.kotlin.test)

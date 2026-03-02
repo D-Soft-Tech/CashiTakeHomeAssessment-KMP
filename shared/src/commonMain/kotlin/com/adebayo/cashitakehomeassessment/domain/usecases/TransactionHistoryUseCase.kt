@@ -2,7 +2,7 @@ package com.adebayo.cashitakehomeassessment.domain.usecases
 
 import com.adebayo.cashitakehomeassessment.domain.repository.TransactionHistoryRepository
 import com.adebayo.cashitakehomeassessment.utils.EntityMapper.toModel
-import com.virtuclair.kointutorial.presentation.ui.cashiProject.domain.model.TransactionResponseModel
+import com.adebayo.cashitakehomeassessment.domain.model.TransactionResponseModel
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 

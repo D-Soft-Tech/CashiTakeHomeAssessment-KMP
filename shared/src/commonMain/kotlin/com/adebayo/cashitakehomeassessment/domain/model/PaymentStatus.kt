@@ -1,5 +1,8 @@
-package com.virtuclair.kointutorial.presentation.ui.cashiProject.domain.model
+package com.adebayo.cashitakehomeassessment.domain.model
 
+import kotlinx.serialization.Serializable
+
+@Serializable
 enum class PaymentStatus {
     PENDING, PROCESSING, SUCCESSFUL, DECLINED, FAILED, ABORTED
 }

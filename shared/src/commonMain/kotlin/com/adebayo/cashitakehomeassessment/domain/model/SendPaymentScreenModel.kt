@@ -1,7 +1,5 @@
 package com.adebayo.cashitakehomeassessment.domain.model
 
-import com.virtuclair.kointutorial.presentation.ui.cashiProject.domain.model.MakePaymentRequestModel
-import com.virtuclair.kointutorial.presentation.ui.cashiProject.domain.model.TransactionResponseModel
 import kotlinx.serialization.Serializable
 
 @Serializable
