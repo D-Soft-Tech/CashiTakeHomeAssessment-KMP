@@ -48,7 +48,9 @@ fun SendPaymentScreen(
         {
             viewModel.onEvent(SendPaymentScreenEvent.OnCurrency(it))
         },
-        {},
+        {
+            viewModel.onEvent(SendPaymentScreenEvent.OnNarration(it))
+        },
         {
             viewModel.onEvent(SendPaymentScreenEvent.OnMakePayment)
         }

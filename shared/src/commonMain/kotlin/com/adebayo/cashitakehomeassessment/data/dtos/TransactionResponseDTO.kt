@@ -4,7 +4,7 @@ import kotlinx.serialization.Serializable
 
 @Serializable
 data class TransactionResponseDTO(
-    var transactionAmount: String = "0.0",
+    var transactionAmount: Double = 0.0,
     var currency: String = "",
     var paymentStatus: String = "",
     var recipientEmail: String = "",

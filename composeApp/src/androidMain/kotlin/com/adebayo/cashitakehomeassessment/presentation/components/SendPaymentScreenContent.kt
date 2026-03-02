@@ -46,8 +46,8 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.adebayo.cashitakehomeassessment.R
-import com.adebayo.cashitakehomeassessment.domain.model.SupportedCurrency
 import com.adebayo.cashitakehomeassessment.domain.model.PaymentStatus
+import com.adebayo.cashitakehomeassessment.domain.model.SupportedCurrency
 import com.adebayo.cashitakehomeassessment.presentation.events.SendPaymentScreenNavigation
 import com.adebayo.cashitakehomeassessment.presentation.states.SendPaymentUIState
 
@@ -185,7 +185,7 @@ fun SendPaymentScreenContent(
                     onClick = {
                         onSubmitPaymentClicked.invoke()
                     },
-                    enabled = sendPaymentUIState.data.amount.isNotEmpty() && sendPaymentUIState.data.recipientEmail.isNotEmpty(),
+                    enabled = sendPaymentUIState.data.amount.isNotEmpty() && sendPaymentUIState.data.recipientEmail.isNotEmpty() && !sendPaymentUIState.isLoading,
                     modifier = Modifier
                         .fillMaxWidth()
                         .height(56.dp)
@@ -202,24 +202,31 @@ fun SendPaymentScreenContent(
                     }
                 }
 
+                Spacer(
+                    modifier
+                        .height(20.dp)
+                        .weight(1f)
+                )
                 sendPaymentUIState.data.transactionResponse?.let {
-                    Spacer(
-                        modifier
-                            .height(20.dp)
-                            .weight(1f)
-                    )
-
-                    when (it.paymentStatus) {
-                        PaymentStatus.SUCCESSFUL -> {
-                            TransactionResponseToast(true, it.responseMessage, modifier)
-                        }
-
-                        else -> {
-                            TransactionResponseToast(false, it.responseMessage, modifier)
-                        }
+                    if (it.paymentStatus == PaymentStatus.SUCCESSFUL && sendPaymentUIState.error.isNullOrBlank()) {
+                        TransactionResponseToast(true, it.responseMessage, modifier)
+                        onNavigation.invoke(SendPaymentScreenNavigation.ToTransactionDetails(it))
+                    } else {
+                        TransactionResponseToast(
+                            false,
+                            sendPaymentUIState.error
+                                ?: stringResource(R.string.an_unexpected_error),
+                            modifier
+                        )
                     }
-
-                    onNavigation.invoke(SendPaymentScreenNavigation.ToTransactionDetails(it))
+                } ?: run {
+                    if(sendPaymentUIState.error != null) {
+                        TransactionResponseToast(
+                            false,
+                            sendPaymentUIState.error,
+                            modifier
+                        )
+                    }
                 }
             }
         }

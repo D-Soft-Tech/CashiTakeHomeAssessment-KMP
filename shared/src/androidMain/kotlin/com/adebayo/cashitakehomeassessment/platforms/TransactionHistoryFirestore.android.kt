@@ -19,12 +19,12 @@ private fun DocumentSnapshot.toTransactionResponseDTO(): TransactionResponseDTO?
     if (!exists()) return null
     return TransactionResponseDTO(
         recipientEmail = getString("recipientEmail") ?: "",
-        transactionAmount = getString("transactionAmount") ?: "",
+        transactionAmount = get("transactionAmount").let{it?.toString() ?: "0.0" }.toDouble(),
         currency = getString("currency") ?: "",
         paymentStatus = getString("paymentStatus") ?: "",
         requestTime = getString("requestTime") ?: "",
         responseMessage = getString("responseMessage") ?: "",
-        transactionDateTime = getString("transactionDateTime") ?: "",
+        transactionDateTime = (get("requestTime")).toString(),
         transactionReference = id,
         narration = getString("narration")
     )

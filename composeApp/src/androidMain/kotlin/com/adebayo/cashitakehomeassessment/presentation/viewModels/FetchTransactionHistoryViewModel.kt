@@ -1,6 +1,5 @@
 package com.adebayo.cashitakehomeassessment.presentation.viewModels
 
-import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.adebayo.cashitakehomeassessment.domain.usecases.TransactionHistoryUseCase
@@ -15,7 +14,6 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
-import kotlinx.serialization.json.Json
 import kotlin.coroutines.CoroutineContext
 
 class FetchTransactionHistoryViewModel(
@@ -36,7 +34,6 @@ class FetchTransactionHistoryViewModel(
             )
             transactionHistoryUseCase.invoke()
                 .catch { e ->
-                    Log.d("ERROR_TAG==>", e.message ?: "it is null")
                     _uiState.emit(
                         _uiState.value.copy(
                             isLoading = false,

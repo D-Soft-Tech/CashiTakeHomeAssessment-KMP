@@ -1,4 +1,4 @@
-package com.virtuclair.kointutorial.presentation.ui.cashiProject.domain.model
+package com.adebayo.cashitakehomeassessment.domain.model
 
 data class MakePaymentRequestModel(
     val amount: String,

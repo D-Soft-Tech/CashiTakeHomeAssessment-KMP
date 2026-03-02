@@ -1,9 +1,14 @@
 package com.adebayo.cashitakehomeassessment.presentation.uiUtils
 
+import android.os.Build
+import androidx.annotation.RequiresApi
 import com.adebayo.cashitakehomeassessment.R
 import com.adebayo.cashitakehomeassessment.domain.model.SendPaymentScreenModel
 import com.adebayo.cashitakehomeassessment.domain.model.SupportedCurrency
-import com.virtuclair.kointutorial.presentation.ui.cashiProject.domain.model.MakePaymentRequestModel
+import com.adebayo.cashitakehomeassessment.domain.model.MakePaymentRequestModel
+import java.time.ZonedDateTime
+import java.time.format.DateTimeFormatter
+import java.util.Locale
 
 object UiUtil {
     fun SupportedCurrency.getIcon(): Int = when (this) {
@@ -24,4 +29,21 @@ object UiUtil {
         MakePaymentRequestModel(
             amount, currency.name, recipientEmail, narration ?: "MoneyTransfer"
         )
+
+    @RequiresApi(Build.VERSION_CODES.O)
+    fun convertTransactionDateTime(input: String): String {
+        val inputFormatter = DateTimeFormatter.ofPattern(
+            "MMMM d, yyyy 'at' h:mm:ss a 'UTC'X",
+            Locale.ENGLISH
+        )
+
+        val outputFormatter = DateTimeFormatter.ofPattern(
+            "yyyy-MM-dd hh:mm ss a",
+            Locale.ENGLISH
+        )
+
+        val dateTime = ZonedDateTime.parse(input, inputFormatter)
+
+        return dateTime.format(outputFormatter)
+    }
 }

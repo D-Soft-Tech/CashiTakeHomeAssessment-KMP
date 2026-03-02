@@ -5,7 +5,7 @@ import com.adebayo.cashitakehomeassessment.data.dtos.TransactionResponseDTO
 import com.adebayo.cashitakehomeassessment.domain.model.PaymentStatus
 import com.adebayo.cashitakehomeassessment.domain.model.SupportedCurrency
 import com.adebayo.cashitakehomeassessment.domain.model.TransactionResponseModel
-import com.virtuclair.kointutorial.presentation.ui.cashiProject.domain.model.MakePaymentRequestModel
+import com.adebayo.cashitakehomeassessment.domain.model.MakePaymentRequestModel
 
 object EntityMapper {
     fun MakePaymentRequestModel.toDTO(): MakePaymentRequestDTO =
@@ -13,7 +13,7 @@ object EntityMapper {
 
     fun TransactionResponseDTO.toModel(): TransactionResponseModel =
         TransactionResponseModel(
-            transactionAmount,
+            transactionAmount.toString(),
             currency.toSupportedCurrency(),
             paymentStatus.toPaymentStatus(),
             recipientEmail,

@@ -7,7 +7,6 @@ import com.adebayo.cashitakehomeassessment.presentation.events.SendPaymentScreen
 import com.adebayo.cashitakehomeassessment.presentation.events.SendPaymentScreenNavigation
 import com.adebayo.cashitakehomeassessment.presentation.states.SendPaymentUIState
 import com.adebayo.cashitakehomeassessment.presentation.uiUtils.UiUtil.toMakePaymentModel
-import com.adebayo.cashitakehomeassessment.domain.model.TransactionResponseModel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -78,16 +77,29 @@ class SendPaymentViewModel(
             }
 
             is SendPaymentScreenEvent.OnMakePayment -> {
-                // Handle Payment
                 viewModelScope.launch(ioDispatcher) {
-                    val response: TransactionResponseModel =
-                        makePaymentUseCase.invoke(_sendPaymentState.value.data.toMakePaymentModel())
                     _sendPaymentState.emit(
                         _sendPaymentState.value.copy(
-                            isLoading = false,
-                            data = _sendPaymentState.value.data.copy(transactionResponse = response)
+                            isLoading = true
                         )
                     )
+                    try {
+                        val response =
+                            makePaymentUseCase.invoke(_sendPaymentState.value.data.toMakePaymentModel())
+                        _sendPaymentState.emit(
+                            _sendPaymentState.value.copy(
+                                isLoading = false,
+                                data = _sendPaymentState.value.data.copy(transactionResponse = response)
+                            )
+                        )
+                    } catch (e: Exception) {
+                        _sendPaymentState.emit(
+                            _sendPaymentState.value.copy(
+                                isLoading = false,
+                                error = e.localizedMessage
+                            )
+                        )
+                    }
                 }
             }
         }
