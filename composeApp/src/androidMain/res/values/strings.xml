@@ -1,0 +1,13 @@
+<resources>
+    <string name="app_name">CashiTakeHomeAssessment</string>
+    <string name="select_currency">Select currency</string>
+    <string name="currency">Currency</string>
+    <string name="cashi_pay">Cashi Pay</string>
+    <string name="go_back_to_transaction_history">Go back to transaction history</string>
+    <string name="send_payment">Send Payment</string>
+    <string name="send_money_instantly">Send Money Instantly</string>
+    <string name="recipient_email">Recipient Email</string>
+    <string name="amount">Amount</string>
+    <string name="narration_optional">Narration (optional)</string>
+    <string name="view_details">View Details</string>
+</resources>

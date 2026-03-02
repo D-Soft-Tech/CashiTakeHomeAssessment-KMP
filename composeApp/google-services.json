@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "436727943724",
+    "project_id": "cashitakehomeassessment",
+    "storage_bucket": "cashitakehomeassessment.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:436727943724:android:c21649a9153552342e7789",
+        "android_client_info": {
+          "package_name": "com.adebayo.cashitakehomeassessment"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDPTuAddJvZSKh8MgnHOJv8RIzeP1W9c28"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
