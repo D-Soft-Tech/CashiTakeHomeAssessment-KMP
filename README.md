@@ -1,39 +1,89 @@
-This is a Kotlin Multiplatform project targeting Android, iOS.
+# Cashi - Cross-Platform Payment App (KMP)
 
-* [/composeApp](./composeApp/src) is for code that will be shared across your Compose Multiplatform applications.
-  It contains several subfolders:
-  - [commonMain](./composeApp/src/commonMain/kotlin) is for code that’s common for all targets.
-  - Other folders are for Kotlin code that will be compiled for only the platform indicated in the folder name.
-    For example, if you want to use Apple’s CoreCrypto for the iOS part of your Kotlin app,
-    the [iosMain](./composeApp/src/iosMain/kotlin) folder would be the right place for such calls.
-    Similarly, if you want to edit the Desktop (JVM) specific part, the [jvmMain](./composeApp/src/jvmMain/kotlin)
-    folder is the appropriate location.
+## Overview
+Cashi is a cross-platform payment application built using **Kotlin Multiplatform (KMP)**. The app allows users to send payments by entering a recipient's email, amount, and currency, and maintains a real-time transaction history.
 
-* [/iosApp](./iosApp/iosApp) contains iOS applications. Even if you’re sharing your UI with Compose Multiplatform,
-  you need this entry point for your iOS app. This is also where you should add SwiftUI code for your project.
+This project was developed as a technical assessment to demonstrate expertise in KMP, shared business logic, clean architecture, and automated testing (BDD, Unit, and API Performance).
 
-* [/shared](./shared/src) is for the code that will be shared between all targets in the project.
-  The most important subfolder is [commonMain](./shared/src/commonMain/kotlin). If preferred, you
-  can add code to the platform-specific folders here too.
+## Key Features
+- **Send Payment**: Form-based payment initiation with validation (Email, Amount > 0, Supported Currencies: USD, EUR).
+- **Transaction History**: Real-time list of past transactions fetched from **Firebase Firestore**.
+- **Shared Logic**: 90% of business logic (validation, models, API client, data mapping) is shared between platforms in the `:shared` module.
+- **Backend Integration**: Integration with a REST API for payment processing and Firestore for data persistence.
 
-### Build and Run Android Application
+## Technical Stack
+- **Framework**: Kotlin Multiplatform (KMP)
+- **UI**: Jetpack Compose (Android)
+- **Networking**: Ktor Client (Shared)
+- **Database/Backend**: Firebase Firestore (via GitLive SDK for KMP)
+- **Dependency Injection**: Koin
+- **Serialization**: Kotlinx Serialization
+- **Concurrency**: Kotlin Coroutines & Flow
 
-To build and run the development version of the Android app, use the run configuration from the run widget
-in your IDE’s toolbar or build it directly from the terminal:
-- on macOS/Linux
-  ```shell
-  ./gradlew :composeApp:assembleDebug
-  ```
-- on Windows
-  ```shell
-  .\gradlew.bat :composeApp:assembleDebug
-  ```
+## 🔗 Backend API
 
-### Build and Run iOS Application
+The backend is implemented using:
 
-To build and run the development version of the iOS app, use the run configuration from the run widget
-in your IDE’s toolbar or open the [/iosApp](./iosApp) directory in Xcode and run it from there.
+- **Java**
+- **Spring Boot**
+- RESTful API
+
+Repository:
+
+👉 https://github.com/D-Soft-Tech/CashiTakeHomeAssessment-Backend
+
+## Architecture
+The project follows **Clean Architecture** principles:
+- **`:shared` Module**:
+    - `domain`: Use cases, repository interfaces, and entities.
+    - `data`: Repository implementations, DTOs, API services, and Mappers.
+    - `utils`: Shared validation logic and helper classes.
+- **`:composeApp` Module**:
+    - Android-specific UI implementation using Jetpack Compose.
+    - ViewModels and UI state management.
 
 ---
 
-Learn more about [Kotlin Multiplatform](https://www.jetbrains.com/help/kotlin-multiplatform-dev/get-started.html)…
+## Testing
+The project includes a comprehensive testing suite as per the assessment requirements.
+
+### 1. Behavior-Driven Development (BDD)
+Cucumber scenarios are defined in `shared/src/commonTest/resources/features/payment.feature` to verify core business flows:
+- Successful payment with valid details.
+- Failure handling for invalid amounts.
+- Failure handling for invalid email formats.
+
+### 2. Unit Tests
+Located in `shared/src/commonTest/kotlin/.../utils/`:
+- `AppUtilsTest.kt`: Validates email formats and amount constraints.
+- `TransactionParsingTest.kt`: Ensures the Ktor/Kotlinx Serialization correctly parses backend API responses.
+- `EntityMapperTest.kt`: Verifies correct mapping between Data Transfer Objects (DTOs) and Domain Models.
+
+### 3. API Performance Testing (JMeter)
+A JMeter test plan is provided to test the `/payments` endpoint.
+- **Focus**: Response time, throughput, and error rate under load.
+- **Setup**: Configured to send POST requests with JSON payloads to the backend API.
+
+### 4. UI Testing (Appium)
+Appium scripts are configured to automate the "Send Payment" flow and verify that the "Transaction History" updates correctly on the Android emulator.
+
+---
+
+## Setup & Running
+
+### Prerequisites
+- Android Studio Ladybug or later.
+- JDK 17+.
+- A Firebase project (add `google-services.json` to the `composeApp` directory).
+
+### How to Run
+1. **Clone the repository**.
+2. **Backend**: Ensure your mock server or backend API is running at the URL specified in `ApiEndpoints.kt`.
+3. **Android**: Run the `:composeApp` configuration in Android Studio.
+4. **Running Tests**:
+    - **Unit/BDD Tests**: Run `./gradlew :shared:allTests`.
+    - **JMeter**: Open the `.jmx` file in Apache JMeter and execute.
+    - **Appium**: Ensure the Appium server is running and execute the Python/Java test scripts.
+
+## Cross-Platform Potential
+While this assessment focuses on the Android implementation, the architecture is designed for seamless expansion. The `:shared` module contains all the "brains" of the app. Adding an iOS UI (SwiftUI) or Desktop UI (Compose HTML/Desktop) would only require building the UI layer, as the networking, validation, and database logic are already fully implemented and tested.
