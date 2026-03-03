@@ -2,6 +2,7 @@ package com.adebayo.cashitakehomeassessment.presentation.viewModels
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.adebayo.cashitakehomeassessment.domain.DataValidator
 import com.adebayo.cashitakehomeassessment.domain.usecases.MakePaymentUseCase
 import com.adebayo.cashitakehomeassessment.presentation.events.SendPaymentScreenEvent
 import com.adebayo.cashitakehomeassessment.presentation.events.SendPaymentScreenNavigation
@@ -19,6 +20,7 @@ import kotlin.coroutines.CoroutineContext
 
 class SendPaymentViewModel(
     private val makePaymentUseCase: MakePaymentUseCase,
+    private val dataValidator: DataValidator,
     private val ioDispatcher: CoroutineContext
 ) : ViewModel() {
     private val _sendPaymentState: MutableStateFlow<SendPaymentUIState> = MutableStateFlow(
@@ -78,30 +80,68 @@ class SendPaymentViewModel(
 
             is SendPaymentScreenEvent.OnMakePayment -> {
                 viewModelScope.launch(ioDispatcher) {
-                    _sendPaymentState.emit(
-                        _sendPaymentState.value.copy(
-                            isLoading = true
-                        )
-                    )
-                    try {
-                        val response =
-                            makePaymentUseCase.invoke(_sendPaymentState.value.data.toMakePaymentModel())
+                    validateInput(_sendPaymentState.value)
+
+                    // Proceed to make payment only if there are no more errors
+                    if (_sendPaymentState.value.error == null) {
                         _sendPaymentState.emit(
                             _sendPaymentState.value.copy(
-                                isLoading = false,
-                                data = _sendPaymentState.value.data.copy(transactionResponse = response)
+                                isLoading = true
                             )
                         )
-                    } catch (e: Exception) {
-                        _sendPaymentState.emit(
-                            _sendPaymentState.value.copy(
-                                isLoading = false,
-                                error = e.localizedMessage
+                        try {
+                            val response =
+                                makePaymentUseCase.invoke(_sendPaymentState.value.data.toMakePaymentModel())
+                            _sendPaymentState.emit(
+                                _sendPaymentState.value.copy(
+                                    isLoading = false,
+                                    data = _sendPaymentState.value.data.copy(transactionResponse = response)
+                                )
                             )
-                        )
+                        } catch (e: Exception) {
+                            _sendPaymentState.emit(
+                                _sendPaymentState.value.copy(
+                                    isLoading = false,
+                                    error = e.localizedMessage
+                                )
+                            )
+                        }
                     }
                 }
             }
+        }
+    }
+
+    private suspend fun validateInput(sendPaymentUIState: SendPaymentUIState) {
+        val isEmailValid = dataValidator.isEmailValid(sendPaymentUIState.data.recipientEmail)
+        val isAmountValid = dataValidator.isAmountValid(sendPaymentUIState.data.amount)
+        val isCurrencySupported =
+            dataValidator.isCurrencySupported(sendPaymentUIState.data.currency)
+        if (!isEmailValid) {
+            _sendPaymentState.emit(
+                _sendPaymentState.value.copy(
+                    isLoading = false,
+                    error = "Invalid recipient email"
+                )
+            )
+        } else if (!isAmountValid) {
+            _sendPaymentState.emit(
+                _sendPaymentState.value.copy(
+                    isLoading = false,
+                    error = "Amount must be greater than 0"
+                )
+            )
+        } else if (!isCurrencySupported) {
+            _sendPaymentState.emit(
+                _sendPaymentState.value.copy(
+                    isLoading = false,
+                    error = "The selected currency ${sendPaymentUIState.data.currency.name} is not supported"
+                )
+            )
+        } else {
+            _sendPaymentState.emit(
+                _sendPaymentState.value.copy(isLoading = false, error = null)
+            )
         }
     }
 }

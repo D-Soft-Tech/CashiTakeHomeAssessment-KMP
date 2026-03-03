@@ -7,7 +7,7 @@ import org.koin.dsl.module
 
 val cashiPayUiModule = module {
     viewModel {
-        SendPaymentViewModel(get(), get())
+        SendPaymentViewModel(get(), get(), get())
     }
     viewModel {
         FetchTransactionHistoryViewModel(get(), get())
